@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Emmanuel Oreoluwa (EmmyteeCreative) — Graphic Designer creating bold, thoughtful visual identities and design experiences." />
+  <title>EmmyteeCreative — Graphic Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #10110f; --surface: #191a17; --text: #f3f0e8; --muted: #aaa99f;
+      --accent: #d7ff45; --line: rgba(243,240,232,.15); --max: 1180px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: Manrope, sans-serif; line-height: 1.5; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .noise { position: fixed; inset: 0; pointer-events: none; z-index: 20; opacity: .035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: "DM Mono", monospace; text-transform: uppercase; letter-spacing: .09em; font-size: .72rem; }
+    header { height: 82px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+    nav { display:flex; justify-content:space-between; align-items:center; gap:24px; }
+    .brand { font-weight: 800; letter-spacing:-.06em; font-size:1.15rem; }
+    .brand span { color:var(--accent); }
+    .navlinks { display:flex; align-items:center; gap:28px; color:var(--muted); font-size:.85rem; }
+    .navlinks a:hover { color:var(--accent); }
+    .availability { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:.76rem; }
+    .dot { width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent); }
+    .hero { min-height: 690px; padding: 100px 0 80px; display:grid; grid-template-columns: 1.2fr .8fr; gap:48px; align-items:center; }
+    .eyebrow { color:var(--accent); margin-bottom:25px; }
+    h1 { font-size:clamp(3.6rem, 9vw, 8.5rem); line-height:.91; letter-spacing:-.09em; font-weight:800; max-width:850px; }
+    h1 .outline { color:transparent; -webkit-text-stroke:1.5px var(--text); }
+    .hero-copy { max-width:480px; color:var(--muted); font-size:1.05rem; margin-top:32px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:14px 20px; border:1px solid var(--line); border-radius:100px; font-size:.85rem; transition:.25s; }
+    .btn.primary { background:var(--accent); color:#10110f; border-color:var(--accent); font-weight:800; }
+    .btn:hover { transform:translateY(-3px); border-color:var(--accent); }
+    .hero-art { position:relative; min-height:420px; display:grid; place-items:center; }
+    .art-card { width:min(100%,390px); aspect-ratio:4/5; background:#d9ff4a; color:#171813; padding:28px; transform:rotate(5deg); position:relative; overflow:hidden; animation:float 6s ease-in-out infinite; box-shadow:0 30px 90px #0008; }
+    .art-card:before { content:""; position:absolute; width:260px;height:260px;border:42px solid #171813;border-radius:50%;right:-55px;top:80px; }
+    .art-card:after { content:"ET"; position:absolute; font-size:clamp(7rem,18vw,13rem);font-weight:800;letter-spacing:-.12em;left:20px;bottom:10px;line-height:1; }
+    .art-top { display:flex;justify-content:space-between;position:relative;z-index:1; }
+    .art-caption { position:absolute; bottom:25px; right:25px; writing-mode:vertical-rl; font-family:"DM Mono",monospace; font-size:.65rem; }
+    .art-sticker { position:absolute; top:20px; right:0; background:var(--text); color:var(--bg); padding:12px 17px; border-radius:100px; transform:rotate(-9deg); font-weight:800; font-size:.8rem; z-index:2; }
+    @keyframes float { 0%,100%{transform:rotate(5deg) translateY(0)} 50%{transform:rotate(2deg) translateY(-14px)} }
+    .ticker { overflow:hidden; border-block:1px solid var(--line); padding:18px 0; color:var(--accent); white-space:nowrap; }
+    .ticker-track { display:inline-block; animation: ticker 24s linear infinite; }
+    .ticker span { padding-inline:30px; }
+    @keyframes ticker { to { transform:translateX(-50%); } }
+    section { padding:110px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:42px; }
+    .section-head h2 { font-size:clamp(2.5rem,6vw,5rem); letter-spacing:-.075em; line-height:1; }
+    .section-head p { color:var(--muted); max-width:330px; }
+    .work-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .project { display:block; }
+    .project-visual { aspect-ratio:1.22/1; border-radius:5px; overflow:hidden; position:relative; display:grid; place-items:center; transition:transform .4s; }
+    .project:hover .project-visual { transform:translateY(-6px); }
+ 
+    .project-visual.real-project { background:var(--surface); padding:12px; aspect-ratio:1.22/1; }
+    .project-visual.real-project img { width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s; }
+    .project:hover .project-visual.real-project img { transform:scale(1.035); }
+    .project-open { cursor:zoom-in; }
+    .lightbox { position:fixed; inset:0; z-index:100; background:rgba(5,6,5,.94); display:none; align-items:center; justify-content:center; padding:28px; }
+    .lightbox.open { display:flex; animation:fadeIn .2s ease; }
+    .lightbox img { max-width:92vw; max-height:86vh; object-fit:contain; box-shadow:0 20px 80px #0008; }
+    .lightbox-close { position:absolute;top:20px;right:24px;border:1px solid #777;background:#171813;color:#fff;border-radius:50%;width:44px;height:44px;font-size:26px;cursor:pointer; }
+    .lightbox-caption { position:absolute;bottom:16px;left:24px;color:#ddd;font-size:12px;letter-spacing:.08em; }
+    @keyframes fadeIn { from{opacity:0}to{opacity:1} }
+
+    .project-visual .mock { width:75%; height:78%; box-shadow:0 20px 60px #0005; display:flex; flex-direction:column; justify-content:space-between; padding:25px; transition:transform .5s; }
+    .project:hover .mock { transform:scale(1.04) rotate(-1deg); }
+    .project-visual .mock h3 { font-size:clamp(2rem,5vw,4rem); line-height:.9; letter-spacing:-.08em; }
+    .mock small { font-family:"DM Mono",monospace; font-size:.65rem; }
+    .p1 { background:#ef6c45; color:#25130e; } .p1 .mock { background:#f7d6a1; }
+    .p2 { background:#a5b4fc; color:#17172c; } .p2 .mock { background:#2a235e;color:#fff; }
+    .p3 { background:#d7ff45;color:#171813; } .p3 .mock { background:#171813;color:#d7ff45; }
+    .p4 { background:#e9e1d5;color:#171813; } .p4 .mock { background:#b3312b;color:#fff; }
+    .project-info { display:flex; justify-content:space-between; gap:20px; padding:18px 2px 34px; }
+    .project-info h3 { font-size:1.05rem; } .project-info p { color:var(--muted);font-size:.82rem;margin-top:4px; }
+    .project-info .arrow { color:var(--accent); font-size:1.3rem; }
+    .about-grid { display:grid;grid-template-columns:.7fr 1.3fr;gap:80px; border-top:1px solid var(--line);padding-top:45px; }
+    .about-label { color:var(--accent); }
+    .about-text { font-size:clamp(1.5rem,3.5vw,2.8rem);letter-spacing:-.05em;line-height:1.25; }
+    .about-text strong { color:var(--accent);font-weight:600; }
+    .about-detail { color:var(--muted);font-size:1rem;max-width:650px;margin-top:28px; }
+    .skills { display:flex;flex-wrap:wrap;gap:10px;margin-top:28px; }
+    .skill { border:1px solid var(--line);padding:10px 14px;border-radius:100px;color:var(--muted);font-size:.78rem; }
+    .contact { background:var(--accent);color:var(--bg);padding:80px 0 40px; }
+    .contact .mono { color:#414c19; }
+    .contact h2 { font-size:clamp(3.2rem,9vw,8rem);line-height:.92;letter-spacing:-.09em;margin:25px 0 35px; }
+    .contact .btn { border-color:#26300c;color:var(--bg); }
+    .contact .btn:hover { background:#26300c;color:var(--accent); }
+    .contact-list { display:flex;flex-wrap:wrap;gap:25px;margin-top:45px;padding-top:25px;border-top:1px solid #1b250c33;font-size:.85rem; }
+    footer { display:flex;justify-content:space-between;gap:20px;padding-top:30px;color:#414c19;font-size:.75rem; }
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.visible { opacity:1;transform:translateY(0); }
+    @media (max-width:800px) {
+      .hero { grid-template-columns:1fr; padding-top:75px; min-height:auto; }
+      .hero-art { min-height:350px; margin-top:20px; }
+      .art-card { width:280px; }
+      .about-grid { grid-template-columns:1fr;gap:28px; }
+      .section-head { align-items:start;flex-direction:column; }
+    }
+    @media (max-width:560px) {
+      .wrap { width:min(var(--max),calc(100% - 30px)); }
+      header { height:70px; }
+      .navlinks { gap:14px;font-size:.75rem; }
+      .availability { display:none; }
+      .hero { padding:70px 0 55px; }
+      h1 { font-size:clamp(3.3rem,16vw,5.5rem); }
+      .work-grid { grid-template-columns:1fr;gap:0; }
+      section { padding:75px 0; }
+      .contact { padding:65px 0 30px; }
+      .contact-list { flex-direction:column;gap:12px; }
+      footer { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important; } }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#top">Emmytee<span>Creative.</span></a>
+      <div class="navlinks"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact ↗</a></div>
+      <div class="availability"><span class="dot"></span> Always available</div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="hero-content reveal">
+        <p class="mono eyebrow">Graphic designer · Available for projects</p>
+        <h1>Ideas made<br><span class="outline">visible.</span></h1>
+        <p class="hero-copy">I’m Emmanuel Oreoluwa, also known as EmmyteeCreative. I turn ideas into bold, thoughtful visuals that help brands communicate, connect, and stand out.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore my work <span>↘</span></a>
+          <a class="btn" href="#contact">Let’s work together <span>↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="art-sticker">Design with purpose ✳</div>
+        <div class="art-card">
+          <div class="art-top"><span class="mono">EmmyteeCreative</span><span class="mono">2026</span></div>
+          <span class="art-caption">VISUAL THINKING / CREATIVE ENERGY</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker mono"><div class="ticker-track">
+      <span>Visual identity</span>✳<span>Brand design</span>✳<span>Campaign creatives</span>✳<span>Social media design</span>✳<span>Creative direction</span>✳
+      <span>Visual identity</span>✳<span>Brand design</span>✳<span>Campaign creatives</span>✳<span>Social media design</span>✳<span>Creative direction</span>✳
+    </div></div>
+
+    <section id="work" class="wrap">
+      <div class="section-head reveal">
+        <div><p class="mono eyebrow">01 / Selected work</p><h2>Made to<br>make you look.</h2></div>
+        <p>A selection of graphic design work across promotions, events, celebrations, and community campaigns. Click any project to view the full design.</p>
+      </div>
+<div class="work-grid">
+<a class="project reveal project-open" href="#" data-title="Esther Cereals" data-category="Promotional Design" data-image="images/design-01.png">
+      <div class="project-visual real-project"><img src="images/design-01.png" alt="Esther Cereals design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Esther Cereals</h3><p>Promotional Design</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Golden Chance Lotto" data-category="Promotional Design" data-image="images/design-02.png">
+      <div class="project-visual real-project"><img src="images/design-02.png" alt="Golden Chance Lotto design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Golden Chance Lotto</h3><p>Promotional Design</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Dimeji Couture" data-category="Fashion Promotion" data-image="images/design-03.png">
+      <div class="project-visual real-project"><img src="images/design-03.png" alt="Dimeji Couture design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Dimeji Couture</h3><p>Fashion Promotion</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Ibadan Result Hangout" data-category="Event Graphic" data-image="images/design-04.jpeg">
+      <div class="project-visual real-project"><img src="images/design-04.jpeg" alt="Ibadan Result Hangout design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Ibadan Result Hangout</h3><p>Event Graphic</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Child Ren&#x27;s Christmas Party" data-category="Event Design" data-image="images/design-05.jpeg">
+      <div class="project-visual real-project"><img src="images/design-05.jpeg" alt="Child Ren&#x27;s Christmas Party design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Child Ren&#x27;s Christmas Party</h3><p>Event Design</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Wedding Anniversary" data-category="Celebration Design" data-image="images/design-06.jpeg">
+      <div class="project-visual real-project"><img src="images/design-06.jpeg" alt="Wedding Anniversary design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Wedding Anniversary</h3><p>Celebration Design</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Wedding Anniversary" data-category="Celebration Design" data-image="images/design-07.jpeg">
+      <div class="project-visual real-project"><img src="images/design-07.jpeg" alt="Wedding Anniversary design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Wedding Anniversary</h3><p>Celebration Design</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Event &amp; Celebration" data-category="Event Graphic" data-image="images/design-08.png">
+      <div class="project-visual real-project"><img src="images/design-08.png" alt="Event &amp; Celebration design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Event &amp; Celebration</h3><p>Event Graphic</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Evangelism Campaign" data-category="Church &amp; Community" data-image="images/design-09.png">
+      <div class="project-visual real-project"><img src="images/design-09.png" alt="Evangelism Campaign design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Evangelism Campaign</h3><p>Church &amp; Community</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Evangelism Campaign" data-category="Church &amp; Community" data-image="images/design-10.png">
+      <div class="project-visual real-project"><img src="images/design-10.png" alt="Evangelism Campaign design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Evangelism Campaign</h3><p>Church &amp; Community</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Creative Poster" data-category="Graphic Design" data-image="images/design-11.png">
+      <div class="project-visual real-project"><img src="images/design-11.png" alt="Creative Poster design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Creative Poster</h3><p>Graphic Design</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Ankara Sunday" data-category="Fashion &amp; Promotional Design" data-image="images/design-12.png">
+      <div class="project-visual real-project"><img src="images/design-12.png" alt="Ankara Sunday design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Ankara Sunday</h3><p>Fashion &amp; Promotional Design</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Celebration Design" data-category="Event Graphic" data-image="images/design-13.png">
+      <div class="project-visual real-project"><img src="images/design-13.png" alt="Celebration Design design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Celebration Design</h3><p>Event Graphic</p></div><span class="arrow">↗</span></div>
+    </a>
+<a class="project reveal project-open" href="#" data-title="Creative Design" data-category="Promotional Graphic" data-image="images/design-14.png">
+      <div class="project-visual real-project"><img src="images/design-14.png" alt="Creative Design design" loading="lazy"></div>
+      <div class="project-info"><div><h3>Creative Design</h3><p>Promotional Graphic</p></div><span class="arrow">↗</span></div>
+    </a>
+</div>    </section>
+
+    <section id="about" class="wrap">
+      <div class="section-head reveal"><div><p class="mono eyebrow">02 / A little about me</p><h2>Design is how<br>I make ideas speak.</h2></div></div>
+      <div class="about-grid reveal">
+        <p class="mono about-label">Emmanuel Oreoluwa<br>Graphic Designer / EmmyteeCreative</p>
+        <div>
+          <p class="about-text">I’m a graphic designer who believes great design is more than making things look good—it’s about <strong>making people feel, understand, and remember.</strong></p>
+          <p class="about-detail">I approach every project with curiosity, intention, and a sharp eye for visual detail. From brand identities and campaign creatives to digital graphics and promotional designs, I enjoy shaping raw ideas into clear, compelling visuals. My goal is simple: create work with personality, purpose, and impact—and keep growing with every brief, every challenge, and every collaboration.</p>
+          <div class="skills"><span class="skill">Brand Identity</span><span class="skill">Graphic Design</span><span class="skill">Campaign Creatives</span><span class="skill">Social Media Design</span><span class="skill">Typography</span><span class="skill">Visual Storytelling</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap reveal">
+        <p class="mono">03 / Have a good idea?</p>
+        <h2>Let’s make<br>it happen.</h2>
+        <a class="btn" href="https://wa.me/2349136481248?text=Hi%20EmmyteeCreative%2C%20I%27d%20like%20to%20start%20a%20design%20project." target="_blank" rel="noopener">Start a project with me ↗</a>
+        <div class="contact-list">
+          <a href="https://wa.me/2349136481248" target="_blank" rel="noopener">WhatsApp: 09136481248 ↗</a>
+          <a href="tel:+2349040837644">Hotline: 09040837644 ↗</a>
+          <a href="mailto:odediranoreoluwa@gmail.com">odediranoreoluwa@gmail.com ↗</a>
+        </div>
+        <footer><span>© <span id="year"></span> Emmanuel Oreoluwa · EmmyteeCreative</span><span>Designed with intention. Made with creativity.</span><a href="#top">Back to top ↑</a></footer>
+      </div>
+    </section>
+  </main>
+ 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full project preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
+    <img id="lightboxImage" src="" alt="Full design preview">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+  <script>
+    // Reveal sections as they enter the viewport
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('.project-open').forEach(project => {
+      project.addEventListener('click', event => {
+        event.preventDefault();
+        lightboxImage.src = project.dataset.image;
+        lightboxImage.alt = project.dataset.title + ' — full design';
+        lightboxCaption.textContent = project.dataset.title + ' / ' + project.dataset.category;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImage.src = '';
+      document.body.style.overflow = '';
+    }
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
